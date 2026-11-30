@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>box .4e20 | Headshop & Tabacaria</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        voidDark: '#09070e',
+                        purpleSurface: '#130f1e',
+                        purpleCard: '#191329',
+                        purpleBorder: '#271f3d',
+                        emeraldNeon: '#10b981',
+                        emeraldBright: '#22c55e',
+                        emeraldLight: '#4ade80',
+                        purpleElectric: '#7c3aed',
+                        purpleVibrant: '#9333ea',
+                        purpleGlow: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Suporte a áreas seguras de smartphones modernos e ocultação de barra de rolagem horizontal */
+        body {
+            background-color: #09070e;
+            padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+        }
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-purple {
+            background: rgba(9, 7, 14, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+    </style>
+</head>
+<body class="bg-voidDark text-zinc-100 font-sans antialiased selection:bg-emeraldNeon selection:text-voidDark">
+
+    <!-- Notificação Toast (Substitui alert) -->
+    <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-80 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Cabeçalho Compacto Fixo -->
+    <header class="sticky top-0 z-40 glass-purple border-b border-purpleBorder/90">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Logotipo Oficial Box 4:20 (Nova Versão com Coroa Central & Lateral) -->
+                <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black border border-purpleGlow/50 flex items-center justify-center shadow-lg shadow-purpleElectric/25 group-hover:scale-105 transition-all duration-300 overflow-hidden p-0.5">
+                        <svg class="w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="hdrRingGrad" x1="0" y1="200" x2="400" y2="200" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#39ff14"/>
+                                    <stop offset="50%" stop-color="#22c55e"/>
+                                    <stop offset="52%" stop-color="#9333ea"/>
+                                    <stop offset="100%" stop-color="#d946ef"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="200" cy="200" r="182" stroke="url(#hdrRingGrad)" stroke-width="14"/>
+                            <!-- Coroa Pequena à Esquerda -->
+                            <path d="M68 122L58 94L80 108L92 84L104 106L122 92L114 118Z" stroke="#39ff14" stroke-width="5.5" stroke-linejoin="round"/>
+                            <!-- Coroa Principal Centralizada -->
+                            <path d="M162 114L150 76L176 96L200 66L224 96L250 76L238 114Z" stroke="#39ff14" stroke-width="6.5" stroke-linejoin="round"/>
+                            <!-- BOX -->
+                            <text x="200" y="210" text-anchor="middle" fill="#ffffff" stroke="#39ff14" stroke-width="4" paint-order="stroke" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="112" font-style="italic" letter-spacing="-4">BOX</text>
+                            <!-- 4:20 -->
+                            <text x="135" y="298" text-anchor="middle" fill="#39ff14" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="96" font-style="italic">4:</text>
+                            <text x="255" y="298" text-anchor="middle" fill="#a855f7" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="96" font-style="italic">20</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center leading-none">
+                            BOX <span class="text-emeraldLight ml-1">4:</span><span class="text-purpleGlow">20</span>
+                        </span>
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldBright animate-pulse"></span>
+                            <span class="text-[10px] font-medium text-zinc-300 tracking-wider uppercase">Tabacaria • Aberto</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#catalogo" class="text-sm font-medium text-zinc-300 hover:text-emeraldLight transition-colors">Catálogo</a>
+                    <a href="#sobre" class="text-sm font-medium text-zinc-300 hover:text-purpleGlow transition-colors">Sobre & Logo</a>
+                    <a href="#contato" class="text-sm font-medium text-zinc-300 hover:text-emeraldLight transition-colors">Atendimento</a>
+                </nav>
+
+                <!-- Atalhos Rápidos: Busca & Carrinho -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="focusSearch()" aria-label="Buscar produto" class="p-2.5 sm:p-3 rounded-xl bg-purpleSurface hover:bg-purpleCard border border-purpleBorder text-zinc-300 hover:text-emeraldLight transition-all active:scale-95">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <button onclick="toggleCart()" aria-label="Abrir sua box" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-purpleCard to-purpleSurface hover:border-emeraldNeon/60 border border-purpleGlow/40 text-zinc-100 transition-all duration-200 flex items-center gap-2 shadow-md shadow-purpleElectric/15 active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-emeraldLight"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">Sua Box</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold leading-none text-voidDark bg-emeraldLight rounded-full">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Mobile-First -->
+    <section id="inicio" class="relative overflow-hidden pt-8 pb-12 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-purpleBorder/80">
+        <!-- Glows Vibrantes Verde & Roxo -->
+        <div class="absolute -top-12 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-purpleElectric/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-emeraldNeon/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Texto Principal -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purpleSurface border border-purpleGlow/40 text-xs font-medium text-purpleGlow shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emeraldBright animate-ping"></span>
+                        Mais que uma tabacaria, uma vibe.
+                    </div>
+                    
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+                        Sua session completa na <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldLight via-emeraldNeon to-purpleGlow">BOX 4:20</span>
+                    </h1>
+                    
+                    <p class="text-sm sm:text-lg text-zinc-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Sedas, piteiras de vidro, dichavadores, bongs e kits exclusivos. Monte sua sacola pelo celular em segundos e receba com discrição total.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#catalogo" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emeraldNeon to-emeraldBright hover:opacity-95 text-voidDark font-bold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-emeraldNeon/25 flex items-center justify-center gap-2 active:scale-95">
+                            Explorar Catálogo
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#sobre" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl bg-purpleSurface hover:bg-purpleCard border border-purpleBorder hover:border-purpleGlow/60 text-zinc-200 font-semibold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2">
+                            Ver Logo & Sobre
+                        </a>
+                    </div>
+
+                    <!-- Selos de Confiança Compactos -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-5 border-t border-purpleBorder/80 text-center lg:text-left">
+                        <div class="p-2.5 rounded-xl bg-purpleSurface/60 border border-purpleBorder/50">
+                            <p class="text-emeraldLight font-display font-bold text-base sm:text-xl">100%</p>
+                            <p class="text-[11px] sm:text-xs text-zinc-400">Discreto</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-purpleSurface/60 border border-purpleBorder/50">
+                            <p class="text-purpleGlow font-display font-bold text-base sm:text-xl">Original</p>
+                            <p class="text-[11px] sm:text-xs text-zinc-400">Top Marcas</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-purpleSurface/60 border border-purpleBorder/50">
+                            <p class="text-emeraldLight font-display font-bold text-base sm:text-xl">Rápido</p>
+                            <p class="text-[11px] sm:text-xs text-zinc-400">Via WhatsApp</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Destaque Kit Purple & Green -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-purpleCard via-purpleSurface to-voidDark border border-purpleGlow/40 p-5 sm:p-7 shadow-2xl shadow-purpleElectric/20">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-purpleElectric/25 border border-purpleGlow/40 text-purpleGlow text-xs font-bold">
+                                Mais Pedido
+                            </span>
+                            <span class="text-xs text-emeraldLight font-mono font-semibold">KIT .4E20</span>
+                        </div>
+                        
+                        <!-- Arte Vetorial Estilizada do Kit Destaque -->
+                        <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-voidDark border border-purpleBorder mb-4 relative flex items-center justify-center group">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-purpleElectric/20 via-transparent to-emeraldNeon/20"></div>
+                            <svg class="w-40 h-28 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Case Box -->
+                                <rect x="28" y="25" width="124" height="72" rx="14" fill="#130f1e" stroke="#9333ea" stroke-width="2.5"/>
+                                <path d="M28 52H152" stroke="#271f3d" stroke-width="2"/>
+                                <!-- Seda -->
+                                <rect x="42" y="34" width="44" height="12" rx="3" fill="#10b981"/>
+                                <!-- Dichavador -->
+                                <circle cx="118" cy="40" r="9" fill="#7c3aed" stroke="#4ade80" stroke-width="2"/>
+                                <!-- Piteira de vidro -->
+                                <rect x="42" y="64" width="54" height="10" rx="5" stroke="#4ade80" stroke-width="2" fill="#191329"/>
+                                <!-- Maçarico -->
+                                <rect x="108" y="60" width="28" height="22" rx="5" fill="#9333ea"/>
+                                <path d="M122 54L125 60H119L122 54Z" fill="#4ade80"/>
+                            </svg>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                                <div>
+                                    <p class="text-[11px] text-emeraldLight font-semibold">Edição Exclusiva</p>
+                                    <h3 class="text-base sm:text-lg font-display font-bold text-white">Box Session Purple & Green</h3>
+                                </div>
+                                <span class="px-3 py-1 rounded-xl bg-voidDark/90 border border-emeraldNeon/50 text-emeraldLight font-bold text-sm">
+                                    R$ 149,90
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-zinc-300 mb-4 leading-relaxed">
+                            Case rígida anti-odor + dichavador alumínio + maçarico jet-flame + seda king size + piteira de vidro.
+                        </p>
+
+                        <button onclick="addProductById(8)" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-purpleElectric to-purpleVibrant hover:from-emeraldNeon hover:to-emeraldBright text-white hover:text-voidDark font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-purpleElectric/25 active:scale-95">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            Adicionar Kit à Sua Box
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Catálogo Interativo Mobile-First -->
+    <section id="catalogo" class="py-10 sm:py-16 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        
+        <!-- Cabeçalho + Barra de Busca Instantânea -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-purpleGlow text-xs font-bold uppercase tracking-widest">Vitrine Mobile</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-0.5">Catálogo de Produtos</h2>
+            </div>
+
+            <!-- Input de Busca com botão limpar -->
+            <div class="relative w-full md:w-80">
+                <i data-lucide="search" class="w-4 h-4 text-emeraldLight absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" placeholder="Buscar seda, piteira, bong, kit..." 
+                       class="w-full pl-10 pr-10 py-3 rounded-xl bg-purpleSurface border border-purpleBorder text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emeraldNeon transition-colors">
+                <button id="clear-search-btn" onclick="clearSearch()" aria-label="Limpar busca" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Carrossel Horizontal Deslizável de Categorias -->
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
+            <!-- Botões gerados dinamicamente via JS -->
+        </div>
+
+        <!-- Grade Responsiva: 2 colunas no celular, 3 no tablet, 4 no desktop -->
+        <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Cards de produtos renderizados via JavaScript -->
+        </div>
+
+        <!-- Mensagem caso nenhum produto seja encontrado -->
+        <div id="empty-state" class="hidden text-center py-14 px-4 rounded-3xl bg-purpleSurface border border-purpleBorder">
+            <i data-lucide="package-search" class="w-12 h-12 text-purpleGlow mx-auto mb-3"></i>
+            <h3 class="text-base sm:text-lg font-bold text-white">Nenhum produto encontrado</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Tente outro termo ou veja todas as categorias.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-emeraldNeon text-voidDark text-xs sm:text-sm font-bold hover:bg-emeraldLight transition-colors">
+                Mostrar Tudo
+            </button>
+        </div>
+    </section>
+
+    <!-- Seção Identidade Visual (Download Logo SVG Verde & Roxo) & Sobre -->
+    <section id="sobre" class="py-12 sm:py-20 bg-purpleSurface/60 border-y border-purpleBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Card do Logotipo Oficial Verde & Roxo com Download -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="p-6 sm:p-8 rounded-3xl bg-voidDark border border-purpleBorder relative overflow-hidden shadow-xl">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-purpleElectric/20 rounded-full blur-2xl"></div>
+                        <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-emeraldNeon/15 rounded-full blur-2xl"></div>
+
+                        <div class="flex items-center justify-between mb-5 relative z-10">
+                            <span class="px-3 py-1 rounded-full bg-purpleCard border border-purpleGlow/40 text-xs text-purpleGlow font-semibold">
+                                Logo Oficial (Coroa Neon)
+                            </span>
+                            <span class="text-xs text-emeraldLight font-mono">SVG Vetorial</span>
+                        </div>
+                        
+                        <div class="flex flex-col items-center justify-center py-5 px-4 rounded-2xl bg-black border border-purpleBorder mb-5 relative z-10">
+                            <!-- Logo Oficial BOX 4:20 Tabacaria fiel à nova imagem gerada -->
+                            <svg id="official-brand-logo" class="w-60 h-60 sm:w-64 sm:h-64 drop-shadow-[0_0_24px_rgba(168,85,247,0.3)]" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Gradiente Neon Verde -> Roxo/Magenta do Círculo -->
+                                    <linearGradient id="neonCircleGrad" x1="38" y1="250" x2="462" y2="250" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#4ade80"/>
+                                        <stop offset="48%" stop-color="#39ff14"/>
+                                        <stop offset="52%" stop-color="#c084fc"/>
+                                        <stop offset="100%" stop-color="#d946ef"/>
+                                    </linearGradient>
+                                    <!-- Textura Metálica Prateada para "BOX" -->
+                                    <linearGradient id="silverBrushGrad" x1="120" y1="135" x2="380" y2="250" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="35%" stop-color="#d4d4d8"/>
+                                        <stop offset="65%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#a1a1aa"/>
+                                    </linearGradient>
+                                    <!-- Gradiente Verde Neon para "4:" -->
+                                    <linearGradient id="greenFourGrad" x1="110" y1="245" x2="220" y2="345" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#86efac"/>
+                                        <stop offset="45%" stop-color="#39ff14"/>
+                                        <stop offset="100%" stop-color="#16a34a"/>
+                                    </linearGradient>
+                                    <!-- Gradiente Roxo/Magenta Vibrante para "20" -->
+                                    <linearGradient id="purpleTwentyGrad" x1="220" y1="245" x2="395" y2="345" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#d8b4fe"/>
+                                        <stop offset="50%" stop-color="#9333ea"/>
+                                        <stop offset="100%" stop-color="#6b21a8"/>
+                                    </linearGradient>
+                                    <!-- Gradiente Verde Neon para a Coroa Real -->
+                                    <linearGradient id="crownNeonGrad" x1="250" y1="74" x2="250" y2="152" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#bbf7d0"/>
+                                        <stop offset="50%" stop-color="#4ade80"/>
+                                        <stop offset="100%" stop-color="#15803d"/>
+                                    </linearGradient>
+                                    <!-- Glow Suave Verde & Roxo para efeito de fumaça -->
+                                    <radialGradient id="smokeLeftGlow" cx="0.20" cy="0.48" r="0.46">
+                                        <stop offset="0%" stop-color="#39ff14" stop-opacity="0.34"/>
+                                        <stop offset="60%" stop-color="#10b981" stop-opacity="0.1"/>
+                                        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <radialGradient id="smokeRightGlow" cx="0.80" cy="0.50" r="0.46">
+                                        <stop offset="0%" stop-color="#c026d3" stop-opacity="0.36"/>
+                                        <stop offset="60%" stop-color="#7c3aed" stop-opacity="0.12"/>
+                                        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+                                        <feGaussianBlur stdDeviation="4.5" result="blur"/>
+                                        <feMerge>
+                                            <feMergeNode in="blur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Fundo Escuro Profundo -->
+                                <rect width="500" height="500" rx="40" fill="#07070b"/>
+
+                                <!-- Aura de Fumaça Verde (Esquerda) e Roxa/Magenta (Direita) -->
+                                <circle cx="250" cy="250" r="242" fill="url(#smokeLeftGlow)"/>
+                                <circle cx="250" cy="250" r="242" fill="url(#smokeRightGlow)"/>
+                                <path d="M58 175C30 212 34 278 66 322C46 285 50 226 76 190Z" fill="#39ff14" fill-opacity="0.24" filter="url(#neonGlow)"/>
+                                <path d="M442 165C472 205 468 285 434 330C454 285 450 220 426 182Z" fill="#d946ef" fill-opacity="0.26" filter="url(#neonGlow)"/>
+
+                                <!-- Anel Circular Neon Bicolor (Dividido ao meio no topo e base) -->
+                                <circle cx="250" cy="250" r="212" stroke="url(#neonCircleGrad)" stroke-width="7" filter="url(#neonGlow)"/>
+                                <circle cx="250" cy="250" r="212" stroke="url(#neonCircleGrad)" stroke-width="3.5"/>
+
+                                <!-- Coroa Pequena Inclinada à Esquerda (sobre o "B") -->
+                                <g transform="translate(80, 126) rotate(-22)" filter="url(#neonGlow)">
+                                    <path d="M6 34L0 8L20 20L34 2L48 20L68 8L62 34Z" stroke="#39ff14" stroke-width="3.2" stroke-linejoin="round" fill="#07070b" fill-opacity="0.65"/>
+                                    <path d="M5 39C22 36 46 36 63 39" stroke="#39ff14" stroke-width="3" stroke-linecap="round"/>
+                                    <circle cx="0" cy="6" r="2.8" fill="#4ade80"/>
+                                    <circle cx="34" cy="0" r="2.8" fill="#4ade80"/>
+                                    <circle cx="68" cy="6" r="2.8" fill="#4ade80"/>
+                                </g>
+
+                                <!-- Coroa Real Grande Centralizada (sobre o "O") -->
+                                <g transform="translate(192, 76)" filter="url(#neonGlow)">
+                                    <!-- Estrutura da Coroa -->
+                                    <path d="M18 62L6 26L34 44L58 14L82 44L110 26L98 62Z" stroke="url(#crownNeonGrad)" stroke-width="4.2" stroke-linejoin="round" fill="#0a160d" fill-opacity="0.75"/>
+                                    <!-- Pérolas/Esferas nas pontas -->
+                                    <circle cx="5" cy="23" r="4.5" fill="#86efac" stroke="#22c55e" stroke-width="1.5"/>
+                                    <circle cx="32" cy="20" r="3.8" fill="#86efac" stroke="#22c55e" stroke-width="1.5"/>
+                                    <circle cx="58" cy="10" r="5.5" fill="#bbf7d0" stroke="#22c55e" stroke-width="1.5"/>
+                                    <circle cx="84" cy="20" r="3.8" fill="#86efac" stroke="#22c55e" stroke-width="1.5"/>
+                                    <circle cx="111" cy="23" r="4.5" fill="#86efac" stroke="#22c55e" stroke-width="1.5"/>
+                                    <!-- Joias internas -->
+                                    <circle cx="34" cy="52" r="2.5" fill="#4ade80"/>
+                                    <circle cx="58" cy="48" r="3.5" fill="#86efac"/>
+                                    <circle cx="82" cy="52" r="2.5" fill="#4ade80"/>
+                                    <!-- Base dupla curvada da coroa -->
+                                    <path d="M16 69C42 64 74 64 100 69" stroke="url(#crownNeonGrad)" stroke-width="4" stroke-linecap="round"/>
+                                    <ellipse cx="58" cy="76" rx="38" ry="4" stroke="#4ade80" stroke-width="2.5"/>
+                                </g>
+
+                                <!-- Letreiro Principal "BOX" em estilo Street Brush -->
+                                <g transform="skewX(-10) translate(43, 0)">
+                                    <text x="242" y="238" text-anchor="middle" fill="#09070e" stroke="#39ff14" stroke-width="9.5" stroke-linejoin="round" paint-order="stroke" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="126" letter-spacing="-3">BOX</text>
+                                    <text x="242" y="238" text-anchor="middle" fill="url(#silverBrushGrad)" stroke="#09070e" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="126" letter-spacing="-3">BOX</text>
+                                    <!-- Traços de pincelada interna -->
+                                    <path d="M126 178H352M138 204H344" stroke="#71717a" stroke-width="1.5" stroke-opacity="0.45" stroke-dasharray="18 8 6 10"/>
+                                </g>
+
+                                <!-- Número "4:" em Verde Neon + "20" em Roxo Vibrante -->
+                                <g transform="skewX(-11) translate(49, 0)">
+                                    <!-- "4:" Verde -->
+                                    <text x="168" y="338" text-anchor="middle" fill="#09070e" stroke="#39ff14" stroke-width="7" stroke-linejoin="round" paint-order="stroke" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="112">4:</text>
+                                    <text x="168" y="338" text-anchor="middle" fill="url(#greenFourGrad)" stroke="#09070e" stroke-width="3" paint-order="stroke" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="112">4:</text>
+
+                                    <!-- "20" Roxo -->
+                                    <text x="308" y="338" text-anchor="middle" fill="#09070e" stroke="#39ff14" stroke-width="6" stroke-linejoin="round" paint-order="stroke" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="112">20</text>
+                                    <text x="308" y="338" text-anchor="middle" fill="url(#purpleTwentyGrad)" stroke="#09070e" stroke-width="3" paint-order="stroke" font-family="'Space Grotesk', Impact, sans-serif" font-weight="900" font-size="112">20</text>
+
+                                    <!-- Sublinhado Brush Roxo abaixo do 20 -->
+                                    <path d="M236 350C275 345 335 345 378 351C342 357 278 357 236 350Z" fill="#9333ea" stroke="#39ff14" stroke-width="1"/>
+                                </g>
+
+                                <!-- Linha "— T A B A C A R I A —" -->
+                                <line x1="94" y1="382" x2="140" y2="382" stroke="#e4e4e7" stroke-width="2" stroke-linecap="round"/>
+                                <text x="250" y="387" text-anchor="middle" fill="#ffffff" font-family="'Space Grotesk', 'Inter', sans-serif" font-weight="700" font-size="17" letter-spacing="6">TABACARIA</text>
+                                <line x1="360" y1="382" x2="406" y2="382" stroke="#e4e4e7" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Slogan "Mais que uma tabacaria, uma vibe." -->
+                                <text x="250" y="414" text-anchor="middle" fill="#bbf7d0" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="18">Mais que uma tabacaria,</text>
+                                <text x="254" y="434" text-anchor="middle" fill="#bbf7d0" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="18">uma vibe.</text>
+                            </svg>
+                        </div>
+
+                        <button onclick="downloadLogoSVG()" class="w-full py-3.5 px-4 rounded-xl bg-purpleCard hover:bg-purpleElectric text-white border border-purpleGlow/50 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 relative z-10 active:scale-95">
+                            <i data-lucide="download" class="w-4 h-4 text-emeraldLight"></i>
+                            Baixar Logo Oficial (Coroa Neon)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- História & Diferenciais -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+                    <span class="text-emeraldLight text-xs font-bold uppercase tracking-widest">Sobre a box .4e20</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
+                        Curadoria selecionada com a identidade vibrante da cultura urbana.
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                        A <strong>box .4e20</strong> reúne os melhores acessórios de tabacaria e headshop em um catálogo prático feito para funcionar na palma da sua mão.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                        <div class="p-4 rounded-2xl bg-voidDark/90 border border-purpleBorder flex items-start gap-3">
+                            <div class="p-2.5 rounded-xl bg-emeraldNeon/15 text-emeraldLight shrink-0">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">Qualidade Garantida</h4>
+                                <p class="text-xs text-zinc-400 mt-1">Vidro borossilicato, alumínio CNC e sedas originais.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-voidDark/90 border border-purpleBorder flex items-start gap-3">
+                            <div class="p-2.5 rounded-xl bg-purpleElectric/20 text-purpleGlow shrink-0">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">Entrega Discreta</h4>
+                                <p class="text-xs text-zinc-400 mt-1">Embalagem neutra sem identificação externa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Atendimento Rápido -->
+    <section id="contato" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-r from-purpleCard via-purpleSurface to-purpleCard border border-purpleGlow/30 p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center lg:text-left max-w-xl">
+                <h2 class="font-display text-xl sm:text-3xl font-bold text-white">Precisa de ajuda para montar sua box?</h2>
+                <p class="text-xs sm:text-base text-zinc-300">
+                    Chame nossa equipe direto no WhatsApp para consultar disponibilidade, combos personalizados ou prazos de entrega.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                    <span id="display-store-phone" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-voidDark/80 border border-purpleBorder text-xs font-mono text-emeraldLight">
+                        <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                        (24) 99261-9362
+                    </span>
+                </div>
+            </div>
+            <button type="button" onclick="openDirectWhatsApp()" class="w-full lg:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-emeraldNeon to-emeraldBright hover:opacity-95 text-voidDark font-bold text-sm transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-emeraldNeon/25 shrink-0 active:scale-95">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                Falar no WhatsApp
+            </button>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-voidDark border-t border-purpleBorder py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-base text-white">BOX <span class="text-emeraldLight">4:</span><span class="text-purpleGlow">20</span></span>
+                <span>• Tabacaria & Headshop</span>
+            </div>
+            <p class="text-center">Venda proibida para menores de 18 anos. © <span id="current-year"></span> BOX 4:20.</p>
+        </div>
+    </footer>
+
+    <!-- Barra Flutuante de Resumo do Carrinho (Mobile) -->
+    <div id="floating-cart-bar" class="fixed bottom-[4.75rem] md:bottom-6 left-3.5 right-3.5 sm:left-auto sm:right-6 sm:w-96 z-30 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <button onclick="toggleCart()" class="w-full p-3.5 rounded-2xl bg-gradient-to-r from-purpleElectric via-purpleVibrant to-emeraldNeon text-white font-bold shadow-xl shadow-purpleElectric/30 flex items-center justify-between active:scale-95">
+            <div class="flex items-center gap-2.5">
+                <span class="p-2 rounded-xl bg-voidDark/30">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-emeraldLight"></i>
+                </span>
+                <div class="text-left">
+                    <span class="block text-[11px] uppercase tracking-wider text-zinc-200">Ver Sua Box</span>
+                    <span id="floating-cart-count" class="text-xs font-extrabold">0 itens</span>
+                </div>
+            </div>
+            <span id="floating-cart-total" class="font-display text-base font-extrabold bg-voidDark/40 px-3 py-1 rounded-xl text-emeraldLight">
+                R$ 0,00
+            </span>
+        </button>
+    </div>
+
+    <!-- Barra de Navegação Inferior Mobile (Thumb-Zone) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-purple border-t border-purpleBorder pb-safe">
+        <div class="grid grid-cols-4 h-16">
+            <a href="#inicio" class="flex flex-col items-center justify-center gap-1 text-zinc-300 hover:text-emeraldLight active:scale-95 transition-transform">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Início</span>
+            </a>
+            <a href="#catalogo" class="flex flex-col items-center justify-center gap-1 text-zinc-300 hover:text-emeraldLight active:scale-95 transition-transform">
+                <i data-lucide="grid" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Catálogo</span>
+            </a>
+            <button onclick="focusSearch()" class="flex flex-col items-center justify-center gap-1 text-zinc-300 hover:text-purpleGlow active:scale-95 transition-transform">
+                <i data-lucide="search" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Buscar</span>
+            </button>
+            <button onclick="toggleCart()" class="relative flex flex-col items-center justify-center gap-1 text-emeraldLight active:scale-95 transition-transform">
+                <div class="relative">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="bottom-nav-badge" class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-purpleElectric text-white text-[10px] font-bold flex items-center justify-center">
+                        0
+                    </span>
+                </div>
+                <span class="text-[10px] font-bold">Sua Box</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Modal Centralizado de Detalhes do Produto -->
+    <div id="product-modal-backdrop" onclick="closeProductModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6">
+        <div id="product-modal" onclick="event.stopPropagation()" class="w-full max-w-md max-h-[88dvh] rounded-3xl bg-purpleSurface border border-purpleGlow/50 shadow-2xl flex flex-col overflow-hidden transform scale-95 opacity-0 transition-all duration-300">
+            <!-- Conteúdo preenchido via JS -->
+        </div>
+    </div>
+
+    <!-- Drawer do Carrinho Tela Cheia no Celular e Desktop (100dvh) -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-[100dvh] max-h-[100dvh] w-full sm:w-[440px] bg-purpleSurface border-l border-purpleBorder z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col overflow-hidden shadow-2xl">
+        
+        <!-- Cabeçalho Fixo do Carrinho -->
+        <div class="shrink-0 p-4 sm:p-5 border-b border-purpleBorder flex items-center justify-between bg-voidDark/80">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-gradient-to-br from-purpleElectric/30 to-emeraldNeon/20 border border-purpleGlow/40 text-emeraldLight">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white">Sua Box de Pedido</h3>
+                    <p class="text-xs text-zinc-400">Finalize direto pelo WhatsApp</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" aria-label="Fechar carrinho" class="p-2.5 rounded-xl bg-purpleCard hover:bg-purpleElectric/30 text-zinc-300 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Itens + Dados de Entrega (Área Rolável) -->
+        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-5">
+            <!-- Lista dos itens -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Itens renderizados via JS -->
+            </div>
+
+            <!-- Opções de Entrega e Pagamento (visíveis quando há itens) -->
+            <div id="checkout-details-form" class="hidden space-y-4 pt-4 border-t border-purpleBorder">
+                <h4 class="font-display font-bold text-sm text-purpleGlow uppercase tracking-wider">Dados para Entrega</h4>
+                
+                <!-- Modalidade: Entrega ou Retirada -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="delivery-btn-entrega" onclick="setDeliveryMethod('entrega')" class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-emeraldNeon/15 border-emeraldNeon text-emeraldLight">
+                        <i data-lucide="bike" class="w-4 h-4"></i>
+                        Entrega (R$ 10,00)
+                    </button>
+                    <button type="button" id="delivery-btn-retirada" onclick="setDeliveryMethod('retirada')" class="py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-voidDark border-purpleBorder text-zinc-400">
+                        <i data-lucide="store" class="w-4 h-4"></i>
+                        Retirar (Grátis)
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label for="customer-name" class="block text-xs font-medium text-zinc-300 mb-1">Seu Nome *</label>
+                        <input type="text" id="customer-name" placeholder="Ex: Gabriel Costa" 
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-voidDark border border-purpleBorder text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emeraldNeon">
+                    </div>
+
+                    <div id="address-field-wrapper">
+                        <label for="customer-address" class="block text-xs font-medium text-zinc-300 mb-1">Endereço Completo / Bairro *</label>
+                        <input type="text" id="customer-address" placeholder="Rua, número, complemento e bairro" 
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-voidDark border border-purpleBorder text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emeraldNeon">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-300 mb-1.5">Forma de Pagamento</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setPaymentMethod('Pix')" id="pay-btn-Pix" class="pay-btn py-2 px-2 rounded-xl border text-xs font-semibold transition-all bg-purpleElectric/25 border-purpleGlow text-white">
+                                Pix
+                            </button>
+                            <button type="button" onclick="setPaymentMethod('Cartão')" id="pay-btn-Cartão" class="pay-btn py-2 px-2 rounded-xl border text-xs font-semibold transition-all bg-voidDark border-purpleBorder text-zinc-400">
+                                Cartão
+                            </button>
+                            <button type="button" onclick="setPaymentMethod('Dinheiro')" id="pay-btn-Dinheiro" class="pay-btn py-2 px-2 rounded-xl border text-xs font-semibold transition-all bg-voidDark border-purpleBorder text-zinc-400">
+                                Dinheiro
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé Fixo do Carrinho -->
+        <div class="shrink-0 p-4 sm:p-5 bg-voidDark border-t border-purpleBorder space-y-3 pb-safe">
+            <div class="space-y-1 text-xs sm:text-sm">
+                <div class="flex justify-between text-zinc-400">
+                    <span>Subtotal (<span id="cart-total-items">0 un.</span>)</span>
+                    <span id="cart-subtotal">R$ 0,00</span>
+                </div>
+                <div class="flex justify-between text-zinc-400">
+                    <span>Taxa de Entrega</span>
+                    <span id="cart-shipping" class="text-emeraldLight font-medium">R$ 10,00</span>
+                </div>
+                <div class="flex justify-between items-center text-base font-bold text-white pt-1.5 border-t border-purpleBorder/70">
+                    <span>Total do Pedido</span>
+                    <span id="cart-grand-total" class="text-xl text-emeraldLight font-display">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button id="checkout-btn" onclick="checkoutWhatsApp()" class="w-full py-3.5 sm:py-4 px-5 rounded-xl bg-gradient-to-r from-emeraldNeon to-emeraldBright hover:opacity-95 disabled:opacity-40 disabled:pointer-events-none text-voidDark font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emeraldNeon/25 active:scale-95">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Finalizar Pedido no WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Lógica da Aplicação -->
+    <script>
+        // Número oficial fixo de WhatsApp da loja (+55 24 99261-9362)
+        const STORE_WHATSAPP = "5524992619362";
+        const SHIPPING_FEE = 10.00;
+
+        // Ilustrações Vetoriais Estilizadas em Verde e Roxo (carregamento instantâneo no 4G/5G)
+        const VECTOR_ARTWORKS = {
+            "Sedas": `
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="22" y="42" width="76" height="36" rx="8" fill="#130f1e" stroke="#10b981" stroke-width="2.5"/>
+                    <path d="M32 42V32C32 29.7909 33.7909 28 36 28H84C86.2091 28 88 29.7909 88 32V42" stroke="#a855f7" stroke-width="2.5"/>
+                    <rect x="34" y="54" width="52" height="12" rx="4" fill="#7c3aed" fill-opacity="0.35"/>
+                    <circle cx="60" cy="60" r="3" fill="#4ade80"/>
+                </svg>`,
+            "Piteiras": `
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="26" y="48" width="68" height="24" rx="12" fill="#130f1e" stroke="#a855f7" stroke-width="2.5"/>
+                    <circle cx="38" cy="60" r="6" stroke="#4ade80" stroke-width="2"/>
+                    <path d="M52 54H82M52 66H76" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`,
+            "Isqueiros": `
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="42" y="44" width="36" height="52" rx="8" fill="#130f1e" stroke="#9333ea" stroke-width="2.5"/>
+                    <rect x="48" y="34" width="24" height="10" rx="2" fill="#271f3d" stroke="#10b981" stroke-width="2"/>
+                    <path d="M60 14C60 14 68 23 68 28C68 32.4183 64.4183 34 60 34C55.5817 34 52 32.4183 52 28C52 23 60 14 60 14Z" fill="#4ade80"/>
+                </svg>`,
+            "Dichavadores": `
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="32" fill="#130f1e" stroke="#10b981" stroke-width="2.5"/>
+                    <circle cx="60" cy="60" r="22" stroke="#a855f7" stroke-width="2" stroke-dasharray="4 4"/>
+                    <path d="M60 44L64 56L76 60L64 64L60 76L56 64L44 60L56 56L60 44Z" fill="#4ade80"/>
+                </svg>`,
+            "Cinzeiros": `
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="60" cy="66" rx="36" ry="18" fill="#130f1e" stroke="#9333ea" stroke-width="2.5"/>
+                    <ellipse cx="60" cy="62" rx="26" ry="11" stroke="#10b981" stroke-width="2"/>
+                    <path d="M54 44C54 38 62 38 62 32" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`,
+            "Bongs & Pipes": `
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M52 24H68V54L82 78C85 84 81 92 74 92H46C39 92 35 84 38 78L52 54V24Z" fill="#130f1e" stroke="#10b981" stroke-width="2.5"/>
+                    <path d="M74 68L88 54" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="60" cy="78" r="7" fill="#7c3aed" fill-opacity="0.6"/>
+                </svg>`,
+            "Kits": `
+                <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 24L92 42V78L60 96L28 78V42L60 24Z" fill="#130f1e" stroke="#10b981" stroke-width="2.5"/>
+                    <path d="M60 60L92 42M60 60V96M60 60L28 42" stroke="#a855f7" stroke-width="2"/>
+                    <circle cx="60" cy="42" r="5" fill="#4ade80"/>
+                </svg>`
+        };
+
+        // Catálogo de Produtos da box .4e20
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Seda King Size Slim Unbleached",
+                category: "Sedas",
+                price: 12.90,
+                badge: "Top Vendas",
+                badgeType: "green",
+                specs: "33 folhas • Goma arábica natural • Queima lenta",
+                description: "Papel ultrafino não branqueado para máxima pureza e queima uniforme."
+            },
+            {
+                id: 2,
+                name: "Piteira de Vidro Borossilicato 6mm",
+                category: "Piteiras",
+                price: 24.90,
+                badge: "Destaque",
+                badgeType: "purple",
+                specs: "Vidro alemão • Reutilizável • Reduz danos",
+                description: "Resfria a fumaça e evita queimaduras. Fácil higienização e alta resistência térmica."
+            },
+            {
+                id: 3,
+                name: "Maçarico Jet Flame Turbo Purple",
+                category: "Isqueiros",
+                price: 49.90,
+                badge: "Novidade",
+                badgeType: "green",
+                specs: "Chama azul • Recarregável • Trava de segurança",
+                description: "Chama direcionada resistente ao vento, ideal para uso externo e precisão."
+            },
+            {
+                id: 4,
+                name: "Dichavador Alumínio 4 Partes CNC",
+                category: "Dichavadores",
+                price: 79.90,
+                badge: "Premium",
+                badgeType: "purple",
+                specs: "Alumínio aeroespacial • Imã central • Coletor",
+                description: "Dentes em formato diamante com corte suave e tela coletora em aço inox."
+            },
+            {
+                id: 5,
+                name: "Cinzeiro Silicone Glow Verde & Roxo",
+                category: "Cinzeiros",
+                price: 34.90,
+                badge: null,
+                badgeType: null,
+                specs: "Anti-impacto • Alta temperatura • Lavável",
+                description: "Silicone curado inquebrável com 4 cavidades e acabamento fosco moderno."
+            },
+            {
+                id: 6,
+                name: "Mini Bong Vidro Ice Percolator",
+                category: "Bongs & Pipes",
+                price: 139.90,
+                badge: "Destaque",
+                badgeType: "purple",
+                specs: "Vidro 5mm • Trava para gelo • Difusor",
+                description: "Filtragem dupla com difusor interno e compartimento para cubos de gelo."
+            },
+            {
+                id: 7,
+                name: "Bloco Piteira Papel Vergê 50fls",
+                category: "Piteiras",
+                price: 9.50,
+                badge: null,
+                badgeType: null,
+                specs: "50 piteiras • Picotada • Gramatura firme",
+                description: "Folhas micro-serrilhadas que facilitam a dobra sem amolecer."
+            },
+            {
+                id: 8,
+                name: "Box Session Purple & Green (Kit)",
+                category: "Kits",
+                price: 149.90,
+                badge: "Edição .4e20",
+                badgeType: "green",
+                specs: "Case rígida + Dichavador + Maçarico + Seda + Piteira",
+                description: "Nosso kit completo em case anti-odor com os itens essenciais selecionados."
+            },
+            {
+                id: 9,
+                name: "Seda Celulose Transparente King Size",
+                category: "Sedas",
+                price: 14.50,
+                badge: null,
+                badgeType: null,
+                specs: "40 folhas • 100% biodegradável • Sem cola",
+                description: "Celulose vegetal cristalina de combustão lenta e visual diferenciado."
+            },
+            {
+                id: 10,
+                name: "Pipe de Vidro Spoon Psychedelic",
+                category: "Bongs & Pipes",
+                price: 54.90,
+                badge: null,
+                badgeType: null,
+                specs: "Vidro espesso • Respiro lateral • Portátil",
+                description: "Design ergonômico em vidro borossilicato resistente com acabamento artesanal."
+            },
+            {
+                id: 11,
+                name: "Isqueiro Clipper Recarregável Neon",
+                category: "Isqueiros",
+                price: 18.00,
+                badge: "Clássico",
+                badgeType: "green",
+                specs: "Pilão removível • Pedra substituível • Recarregável",
+                description: "O favorito da cultura headshop com sistema de pilão integrado."
+            },
+            {
+                id: 12,
+                name: "Dichavador Policarbonato Magnético",
+                category: "Dichavadores",
+                price: 29.90,
+                badge: null,
+                badgeType: null,
+                specs: "Leve • Dentes tubarão • Compartimento extra",
+                description: "Ideal para levar no dia a dia com fechamento magnético seguro."
+            }
+        ];
+
+        // Estado da Aplicação
+        let state = {
+            selectedCategory: "Todos",
+            searchQuery: "",
+            cart: [],
+            deliveryMethod: "entrega", // 'entrega' | 'retirada'
+            paymentMethod: "Pix",
+            modalQuantity: 1
+        };
+
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            loadCartFromStorage();
+            renderCategoryFilters();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value.toLowerCase().trim();
+                clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+                renderProducts();
+            });
+        });
+        // Modal Centralizado de Detalhes do Produto (Sem cortes em nenhuma tela)
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            state.modalQuantity = 1;
+
+            const modal = document.getElementById('product-modal');
+            const backdrop = document.getElementById('product-modal-backdrop');
+            const artwork = VECTOR_ARTWORKS[product.category] || VECTOR_ARTWORKS["Kits"];
+
+            modal.innerHTML = `
+                <!-- Área Superior Rolável -->
+                <div class="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div>
+                            <span class="px-2.5 py-1 rounded-lg bg-purpleElectric/20 border border-purpleGlow/40 text-purpleGlow text-xs font-semibold">
+                                ${product.category}
+                            </span>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2 leading-tight">${product.name}</h3>
+                        </div>
+                        <button onclick="closeProductModal()" aria-label="Fechar detalhes" class="p-2 rounded-xl bg-voidDark hover:bg-purpleCard text-zinc-400 hover:text-white transition-colors shrink-0">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <div class="w-full h-36 sm:h-40 rounded-2xl bg-voidDark border border-[#271f3d] flex items-center justify-center mb-4 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-purpleElectric/15 via-transparent to-emeraldNeon/15"></div>
+                        ${artwork}
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="p-3 rounded-xl bg-voidDark/90 border border-[#271f3d] text-xs text-emeraldLight font-medium flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+                            <span>${product.specs}</span>
+                        </div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">${product.description}</p>
+                    </div>
+                </div>
+
+                <!-- Rodapé Fixo Sempre Visível -->
+                <div class="shrink-0 p-4 sm:p-5 border-t border-[#271f3d] bg-[#0e0b16] space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <span class="block text-[11px] uppercase tracking-wider text-zinc-400">Valor total</span>
+                            <span id="modal-dynamic-price" class="font-display text-2xl font-bold text-emeraldLight">${formatCurrency(product.price)}</span>
+                        </div>
+
+                        <!-- Seletor de Quantidade (- / +) -->
+                        <div class="flex items-center gap-2 bg-[#130f1e] border border-[#271f3d] rounded-xl p-1">
+                            <button type="button" onclick="changeModalQuantity(${product.id}, -1)" aria-label="Diminuir quantidade" class="w-8 h-8 rounded-lg bg-voidDark hover:bg-purpleCard text-zinc-200 flex items-center justify-center transition-colors active:scale-90">
+                                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span id="modal-qty-value" class="w-7 text-center text-sm font-bold text-white">1</span>
+                            <button type="button" onclick="changeModalQuantity(${product.id}, 1)" aria-label="Aumentar quantidade" class="w-8 h-8 rounded-lg bg-voidDark hover:bg-purpleCard text-zinc-200 flex items-center justify-center transition-colors active:scale-90">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="confirmAddFromModal(${product.id})" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emeraldNeon via-emeraldBright to-purpleElectric text-voidDark font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emeraldNeon/25 hover:opacity-95 transition-all active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        Adicionar à Box
+                    </button>
+                </div>
+            `;
+
+            backdrop.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                modal.classList.remove('scale-95', 'opacity-0');
+            });
+            lucide.createIcons();
+        }
+
+        function changeModalQuantity(productId, delta) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            state.modalQuantity = Math.max(1, state.modalQuantity + delta);
+            const qtyEl = document.getElementById('modal-qty-value');
+            const priceEl = document.getElementById('modal-dynamic-price');
+            if (qtyEl) qtyEl.textContent = state.modalQuantity;
+            if (priceEl) priceEl.textContent = formatCurrency(product.price * state.modalQuantity);
+        }
+
+        function confirmAddFromModal(productId) {
+            addProductById(productId, state.modalQuantity);
+            closeProductModal();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            const backdrop = document.getElementById('product-modal-backdrop');
+
+            backdrop.classList.add('opacity-0');
+            modal.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+                const cartDrawer = document.getElementById('cart-drawer');
+                if (cartDrawer.classList.contains('translate-x-full')) {
+                    document.body.style.overflow = '';
+                }
+            }, 300);
+        }
+
+        // Gerenciamento do Carrinho
+        function addProductById(productId, quantity = 1) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = state.cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.quantity += quantity;
+            } else {
+                state.cart.push({ productId, quantity });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            showToast(`${quantity > 1 ? quantity + 'x ' : ''}${product.name} adicionado!`);
+        }
+
+        // Persistência do Carrinho
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem('box4e20_cart_v2', JSON.stringify(state.cart));
+            } catch (e) {}
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem('box4e20_cart_v2');
+                if (saved) state.cart = JSON.parse(saved);
+            } catch (e) {
+                state.cart = [];
+            }
+        }
+
+        // Filtros de Categoria
+        function renderCategoryFilters() {
+            const categories = ["Todos", ...new Set(PRODUCTS.map(p => p.category))];
+            const container = document.getElementById('category-filters');
+            
+            container.innerHTML = categories.map(category => {
+                const isActive = state.selectedCategory === category;
+                const classes = isActive 
+                    ? "bg-gradient-to-r from-emeraldNeon to-emeraldBright text-voidDark font-bold border-emeraldNeon shadow-md shadow-emeraldNeon/20" 
+                    : "bg-purpleSurface text-zinc-300 hover:text-white border-purpleBorder hover:border-purpleGlow/50 font-medium";
+                
+                return `
+                    <button onclick="selectCategory('${category}')" 
+                            class="px-4 py-2.5 rounded-xl border text-xs sm:text-sm whitespace-nowrap transition-all duration-200 active:scale-95 ${classes}">
+                        ${category}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(category) {
+            state.selectedCategory = category;
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = "";
+            state.searchQuery = "";
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.selectedCategory = "Todos";
+            clearSearch();
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function focusSearch() {
+            const input = document.getElementById('search-input');
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => input.focus(), 350);
+        }
+
+        // Renderiza Grade de Produtos (2 colunas no celular)
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = PRODUCTS.filter(product => {
+                const matchesCategory = state.selectedCategory === "Todos" || product.category === state.selectedCategory;
+                const matchesSearch = product.name.toLowerCase().includes(state.searchQuery) || 
+                                      product.description.toLowerCase().includes(state.searchQuery) ||
+                                      product.category.toLowerCase().includes(state.searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const artwork = VECTOR_ARTWORKS[product.category] || VECTOR_ARTWORKS["Kits"];
+                const badgeHTML = product.badge ? `
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                        product.badgeType === 'purple' 
+                            ? 'bg-purpleElectric text-white shadow-sm shadow-purpleElectric/40' 
+                            : 'bg-emeraldNeon text-voidDark shadow-sm shadow-emeraldNeon/40'
+                    }">
+                        ${product.badge}
+                    </span>
+                ` : '';
+
+                return `
+                    <article class="group rounded-2xl bg-purpleCard border border-purpleBorder hover:border-purpleGlow/60 overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg">
+                        <!-- Área clicável para abrir Bottom Sheet de detalhes -->
+                        <div onclick="openProductModal(${product.id})" class="cursor-pointer">
+                            <div class="relative aspect-[4/3] bg-voidDark/90 flex items-center justify-center overflow-hidden border-b border-purpleBorder/60">
+                                <div class="absolute inset-0 bg-gradient-to-tr from-purpleElectric/10 via-transparent to-emeraldNeon/10"></div>
+                                ${badgeHTML}
+                                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-purpleSurface/90 text-[10px] font-medium text-zinc-400 border border-purpleBorder">
+                                    ${product.category}
+                                </span>
+                                <div class="group-hover:scale-110 transition-transform duration-300">
+                                    ${artwork}
+                                </div>
+                            </div>
+
+                            <div class="p-3 sm:p-4">
+                                <h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-emeraldLight transition-colors line-clamp-2 leading-snug">
+                                    ${product.name}
+                                </h3>
+                                <p class="text-[11px] sm:text-xs text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
+                                    ${product.description}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Rodapé do Card: Preço + Botão Touch-Friendly -->
+                        <div class="px-3 pb-3 sm:px-4 sm:pb-4 pt-2 flex items-center justify-between gap-2 border-t border-purpleBorder/50 mt-auto">
+                            <div>
+                                <span class="font-display font-bold text-sm sm:text-lg text-emeraldLight">${formatCurrency(product.price)}</span>
+                            </div>
+                            <button onclick="addProductById(${product.id})" aria-label="Adicionar ${product.name}" 
+                                    class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-purpleSurface hover:bg-emeraldNeon border border-purpleGlow/40 hover:border-emeraldNeon text-white hover:text-voidDark font-bold text-xs transition-all flex items-center gap-1 active:scale-90">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span class="hidden sm:inline">Adicionar</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function updateItemQuantity(productId, delta) {
+            const index = state.cart.findIndex(item => item.productId === productId);
+            if (index === -1) return;
+
+            state.cart[index].quantity += delta;
+            if (state.cart[index].quantity <= 0) {
+                state.cart.splice(index, 1);
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function removeItem(productId) {
+            state.cart = state.cart.filter(item => item.productId !== productId);
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function setDeliveryMethod(method) {
+            state.deliveryMethod = method;
+            const btnEntrega = document.getElementById('delivery-btn-entrega');
+            const btnRetirada = document.getElementById('delivery-btn-retirada');
+            const addressWrapper = document.getElementById('address-field-wrapper');
+
+            if (method === 'entrega') {
+                btnEntrega.className = "py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-emeraldNeon/15 border-emeraldNeon text-emeraldLight";
+                btnRetirada.className = "py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-voidDark border-purpleBorder text-zinc-400";
+                addressWrapper.classList.remove('hidden');
+            } else {
+                btnRetirada.className = "py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-purpleElectric/25 border-purpleGlow text-white";
+                btnEntrega.className = "py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all bg-voidDark border-purpleBorder text-zinc-400";
+                addressWrapper.classList.add('hidden');
+            }
+            updateCartUI();
+        }
+
+        function setPaymentMethod(method) {
+            state.paymentMethod = method;
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                btn.className = "pay-btn py-2 px-2 rounded-xl border text-xs font-semibold transition-all bg-voidDark border-purpleBorder text-zinc-400";
+            });
+            const activeBtn = document.getElementById(`pay-btn-${method}`);
+            if (activeBtn) {
+                activeBtn.className = "pay-btn py-2 px-2 rounded-xl border text-xs font-semibold transition-all bg-purpleElectric/25 border-purpleGlow text-white";
+            }
+        }
+
+        function updateCartUI() {
+            const totalQty = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('bottom-nav-badge').textContent = totalQty;
+            document.getElementById('cart-total-items').textContent = `${totalQty} un.`;
+
+            const container = document.getElementById('cart-items-container');
+            const detailsForm = document.getElementById('checkout-details-form');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const floatingBar = document.getElementById('floating-cart-bar');
+
+            if (state.cart.length === 0) {
+                document.getElementById('cart-subtotal').textContent = formatCurrency(0);
+                document.getElementById('cart-shipping').textContent = formatCurrency(0);
+                document.getElementById('cart-grand-total').textContent = formatCurrency(0);
+                detailsForm.classList.add('hidden');
+                checkoutBtn.disabled = true;
+
+                // Ocultar barra flutuante
+                floatingBar.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+
+                container.innerHTML = `
+                    <div class="py-12 px-4 flex flex-col items-center justify-center text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-voidDark border border-purpleBorder flex items-center justify-center text-purpleGlow mb-3">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-white text-base">Sua box está vazia</h4>
+                        <p class="text-xs text-zinc-400 mt-1 max-w-xs">
+                            Adicione sedas, piteiras, bongs ou kits do catálogo para fazer seu pedido.
+                        </p>
+                        <button onclick="toggleCart()" class="mt-5 px-5 py-2.5 rounded-xl bg-purpleCard hover:bg-emeraldNeon text-white hover:text-voidDark border border-purpleGlow/40 text-xs font-bold transition-colors">
+                            Explorar Produtos
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            detailsForm.classList.remove('hidden');
+            checkoutBtn.disabled = false;
+
+            let subtotal = 0;
+            container.innerHTML = state.cart.map(cartItem => {
+                const product = PRODUCTS.find(p => p.id === cartItem.productId);
+                if (!product) return '';
+                
+                const lineTotal = product.price * cartItem.quantity;
+                subtotal += lineTotal;
+                const artwork = VECTOR_ARTWORKS[product.category] || VECTOR_ARTWORKS["Kits"];
+
+                return `
+                    <div class="p-3 rounded-2xl bg-voidDark border border-purpleBorder flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-xl bg-purpleSurface border border-purpleBorder flex items-center justify-center shrink-0 p-1">
+                            ${artwork}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-xs sm:text-sm font-semibold text-white truncate">${product.name}</h4>
+                                <button onclick="removeItem(${product.id})" aria-label="Remover" class="text-zinc-500 hover:text-purpleGlow p-1">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-emeraldLight font-bold mt-0.5">${formatCurrency(lineTotal)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateItemQuantity(${product.id}, -1)" class="w-7 h-7 rounded-lg bg-purpleSurface hover:bg-purpleCard border border-purpleBorder flex items-center justify-center text-zinc-200">
+                                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <span class="text-xs font-bold text-white w-6 text-center">${cartItem.quantity}</span>
+                                <button onclick="updateItemQuantity(${product.id}, 1)" class="w-7 h-7 rounded-lg bg-purpleSurface hover:bg-purpleCard border border-purpleBorder flex items-center justify-center text-zinc-200">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const shipping = state.deliveryMethod === 'entrega' ? SHIPPING_FEE : 0;
+            const grandTotal = subtotal + shipping;
+
+            document.getElementById('cart-subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Grátis' : formatCurrency(shipping);
+            document.getElementById('cart-grand-total').textContent = formatCurrency(grandTotal);
+
+            // Atualizar barra flutuante mobile
+            document.getElementById('floating-cart-count').textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'itens'}`;
+            document.getElementById('floating-cart-total').textContent = formatCurrency(subtotal);
+            floatingBar.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                backdrop.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                });
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = "pointer-events-auto px-4 py-3 rounded-2xl bg-purpleSurface border border-emeraldNeon/60 text-white text-xs sm:text-sm font-semibold shadow-xl shadow-black/50 flex items-center gap-2.5 transform transition-all duration-300 translate-y-0 opacity-100";
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-emeraldLight shrink-0"></span>
+                <span class="flex-1">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function downloadLogoSVG() {
+            const svgEl = document.getElementById('official-brand-logo');
+            if (!svgEl) return;
+
+            const serializer = new XMLSerializer();
+            let source = serializer.serializeToString(svgEl);
+            if (!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+                source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+            const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'logo-box-4e20-oficial.svg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Logo oficial SVG baixado!');
+        }
+
+        // Enviar Pedido Formatado para o WhatsApp
+        function checkoutWhatsApp() {
+            if (state.cart.length === 0) return;
+
+            const name = document.getElementById('customer-name').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+
+            if (!name) {
+                showToast('Por favor, informe seu nome para o pedido.');
+                document.getElementById('customer-name').focus();
+                return;
+            }
+
+            if (state.deliveryMethod === 'entrega' && !address) {
+                showToast('Informe o endereço para entrega.');
+                document.getElementById('customer-address').focus();
+                return;
+            }
+
+            let subtotal = 0;
+            let msg = `Salve *box .4e20*! Quero finalizar meu pedido:\n\n`;
+            msg += `*Cliente:* ${name}\n`;
+            msg += `*Modalidade:* ${state.deliveryMethod === 'entrega' ? 'Entrega Delivery' : 'Retirada na Loja'}\n`;
+            if (state.deliveryMethod === 'entrega') {
+                msg += `*Endereço:* ${address}\n`;
+            }
+            msg += `*Pagamento:* ${state.paymentMethod}\n\n`;
+            msg += `*ITENS DA BOX:*\n`;
+
+            state.cart.forEach(item => {
+                const product = PRODUCTS.find(p => p.id === item.productId);
+                if (product) {
+                    const lineTotal = product.price * item.quantity;
+                    subtotal += lineTotal;
+                    msg += `▪ ${item.quantity}x ${product.name} — ${formatCurrency(lineTotal)}\n`;
+                }
+            });
+
+            const shipping = state.deliveryMethod === 'entrega' ? SHIPPING_FEE : 0;
+            const total = subtotal + shipping;
+
+            msg += `\n*Subtotal:* ${formatCurrency(subtotal)}`;
+            msg += `\n*Entrega:* ${shipping === 0 ? 'Grátis' : formatCurrency(shipping)}`;
+            msg += `\n*TOTAL:* *${formatCurrency(total)}*\n`;
+            msg += `\n_(Confirmo ser maior de 18 anos)_`;
+
+            window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function openDirectWhatsApp() {
+            const msg = encodeURIComponent("Salve *box .4e20*! Vim pelo site e queria tirar uma dúvida sobre os produtos.");
+            window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
